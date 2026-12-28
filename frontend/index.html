@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInvoice | Invoice Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>✦ SmartInvoice</h2>
+        <p class="nav-active">▦ Dashboard</p>
+        <p>Invoice Management</p>
+        <div class="sidebar-bottom"></div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+                <h1>Invoice Dashboard</h1>
+                <p class="subtitle">Manage and process your invoices with AI.</p>
+            </div>
+            <span class="status"><span></span> AI Processing</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Invoices</p>
+                <h2 id="totalInvoices">0</h2>
+                <small>Stored invoices</small>
+            </div>
+            <div class="stat-card">
+                <p>Total Invoice Value</p>
+                <h2 id="totalAmount">₹0.00</h2>
+                <small>Across saved invoices</small>
+            </div>
+            <div class="stat-card">
+                <p>Processing Engine</p>
+                <h2>Gemini AI</h2>
+                <small>Intelligent extraction</small>
+            </div>
+        </section>
+
+        <section class="upload-card">
+            <div>
+                <p class="eyebrow">AI DOCUMENT PROCESSING</p>
+                <h2>Upload an invoice</h2>
+                <p class="subtitle">Upload a PDF and let AI extract the invoice information.</p>
+            </div>
+
+            <form id="uploadForm">
+                <label class="upload-area" for="invoiceFile">
+                    <span class="upload-icon">↑</span>
+                    <strong>Choose your invoice PDF</strong>
+                    <span id="fileName">PDF files only</span>
+                </label>
+                <input type="file" id="invoiceFile" accept="application/pdf,.pdf">
+                <button type="submit" id="uploadButton">Process Invoice →</button>
+            </form>
+            <p id="uploadMessage" class="message"></p>
+        </section>
+
+        <section class="result-card" id="resultCard" hidden>
+            <h2>Extracted invoice details</h2>
+            <div id="resultDetails" class="details-grid"></div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <div>
+                    <p class="eyebrow">YOUR RECORDS</p>
+                    <h2>Recent Invoices</h2>
+                </div>
+                <button class="secondary-button" id="refreshButton">↻ Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Invoice Number</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceTable">
+                        <tr><td colspan="6">Loading invoices...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="tableMessage" class="message"></p>
+        </section>
+
+        <footer>SmartInvoice · Built with FastAPI, Gemini AI & SQLite</footer>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
